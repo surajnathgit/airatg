@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   Box, Container, Typography, TextField,
   Button, Chip, Stack, Divider, IconButton, Snackbar, Alert
@@ -18,7 +18,7 @@ const LAUNCH_DATE = new Date('2026-03-30T00:00:00');
 const LOCATIONS = ['Dubai', 'Bangkok', 'Bali', 'Morocco', 'London', 'Cancun'];
 
 function useCountdown(target) {
-  const calc = () => {
+  const calc = useCallback(() => {
     const diff = target - Date.now();
     if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
     return {
@@ -27,12 +27,12 @@ function useCountdown(target) {
       minutes: Math.floor((diff % 3600000) / 60000),
       seconds: Math.floor((diff % 60000) / 1000),
     };
-  };
+  }, [target]);
   const [time, setTime] = useState(calc);
   useEffect(() => {
     const id = setInterval(() => setTime(calc()), 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [calc]);
   return time;
 }
 
@@ -306,7 +306,7 @@ export default function ComingSoon() {
       {/* ── Snackbar ── */}
       <Snackbar open={open} autoHideDuration={4000} onClose={() => setOpen(false)} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
         <Alert severity="success" onClose={() => setOpen(false)} sx={{ fontWeight: 600 }}>
-          🎉 You're on the list! We'll notify you at launch.
+          🎉 You&apos;re on the list! We&apos;ll notify you at launch.
         </Alert>
       </Snackbar>
     </Box>
